@@ -1,0 +1,19 @@
+time,track,team,family,model,split,note,accuracy,precision,recall,f1,roc_auc,pr_auc
+2026-12-29T06:47:54,fraud,team,ML,Dummy(prior),val,,0.9879,0.0,0.0,0.0,0.5,0.0121
+2026-12-29T06:50:32,fraud,team,DL,MLP-baseline,val,,0.99679,0.97368,0.7551,0.85057,0.93658,0.79884
+2026-12-29T06:53:19,fraud,team,ML,LogisticRegression,val,,0.97456,0.30851,0.88776,0.45789,0.97753,0.84407
+2026-12-29T06:53:29,fraud,team,ML,RandomForest,val,,0.99728,0.98718,0.78571,0.875,0.97258,0.85153
+2026-12-29T06:53:30,fraud,team,ML,XGBoost,val,,0.99728,0.96341,0.80612,0.87778,0.97794,0.84396
+2026-12-29T06:53:33,fraud,team,ML,CatBoost,val,,0.99679,0.9186,0.80612,0.8587,0.97844,0.83265
+2026-12-29T06:53:44,fraud,team,DL,MLP-epochs20,val,"epochs 5→20 (비교 대상: MLP-baseline, 실행 20 epoch)",0.99716,0.98701,0.77551,0.86857,0.97275,0.85921
+2026-12-29T06:53:50,fraud,team,DL,MLP-earlystop,val,"EarlyStopping patience=5 (비교 대상: MLP-epochs20, 실행 20 epoch)",0.99716,0.98701,0.77551,0.86857,0.97275,0.85921
+2026-12-29T06:53:56,fraud,team,DL,MLP-64-32,val,"은닉층 (16)→(64, 32) (비교 대상: MLP-epochs20, 실행 20 epoch)",0.99728,0.96341,0.80612,0.87778,0.985,0.87467
+2026-12-29T06:54:03,fraud,team,DL,MLP-dropout,val,"Dropout 0→0.3 (비교 대상: MLP-64-32, 실행 20 epoch)",0.99728,0.975,0.79592,0.8764,0.98353,0.87246
+2026-12-29T06:54:09,fraud,team,DL,MLP-lr3e-3,val,"학습률 1e-3→3e-3 (비교 대상: MLP-64-32, 실행 20 epoch)",0.99704,0.94048,0.80612,0.86813,0.95918,0.84721
+2026-12-29T06:54:15,fraud,team,DL,MLP-classweight,val,"사기 가중치 √(정상/사기) (비교 대상: MLP-64-32, 실행 20 epoch)",0.99617,0.86022,0.81633,0.8377,0.98222,0.85096
+2026-12-29T07:05:43,fraud,team,ML,RF-tuned,val,"{'min_samples_leaf': 2, 'max_samples': 0.7, 'max_features': 0.5, 'max_depth': None, 'criterion': 'entropy', 'class_weight': 'balanced_subsample'}, threshold=0.500",0.99716,0.98701,0.77551,0.86857,0.98274,0.85492
+2026-12-29T07:05:43,fraud,team,ML,RF-tuned-threshold,val,"{'min_samples_leaf': 2, 'max_samples': 0.7, 'max_features': 0.5, 'max_depth': None, 'criterion': 'entropy', 'class_weight': 'balanced_subsample'}, threshold=0.284",0.99728,0.96341,0.80612,0.87778,0.98274,0.85492
+2026-12-29T07:13:48,fraud,team,ML,RF-SMOTE 1:1,val,SMOTE로 사기:정상 1:1 합성,0.99691,0.91954,0.81633,0.86486,0.98434,0.85999
+2026-12-29T07:16:20,fraud,team,DL,DCN,val,MLP → 변수 상호작용(cross) 층 추가,0.99691,0.93976,0.79592,0.86188,0.95152,0.82409
+2026-12-29T07:18:17,fraud,team,DL,FT-Transformer,val,MLP → 변수별 토큰 + 어텐션 2블록,0.99691,0.96203,0.77551,0.85876,0.97335,0.83918
+2026-12-30T01:46:45,fraud,team,DL,MLP-baseline,val,,0.99679,0.97368,0.7551,0.85057,0.93658,0.79884
